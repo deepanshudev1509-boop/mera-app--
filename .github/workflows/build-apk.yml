@@ -11,14 +11,39 @@ jobs:
           java-version: '17'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-      - name: Fix build.gradle Files
+      - name: Fix libs.versions.toml
         run: |
-          mkdir -p app
           mkdir -p gradle
-          ls -R | head -n 100
-          if grep -q "android.application" build.gradle.kts; then
-            cp build.gradle.kts app/build.gradle.kts
-          fi
+          mkdir -p app
+          cat > gradle/libs.versions.toml << 'EOF'
+          [versions]
+          agp = "8.5.2"
+          kotlin = "1.9.23"
+          coreKtx = "1.13.1"
+          lifecycle = "2.8.4"
+          activityCompose = "1.9.2"
+          composeBom = "2024.06.00"
+          ksp = "1.9.23-1.0.20"
+          secrets = "2.0.1"
+          googleServices = "4.4.2"
+          [libraries]
+          androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+          androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+          androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+          androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+          androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+          androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+          androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+          androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+          [plugins]
+          android-application = { id = "com.android.application", version.ref = "agp" }
+          kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+          kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+          google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+          secrets = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "secrets" }
+          google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+          EOF
+          cat gradle/libs.versions.toml
           cat > build.gradle.kts << 'EOF'
           plugins {
             id("com.android.application") version "8.5.2" apply false
@@ -43,27 +68,6 @@ jobs:
           }
           rootProject.name = "Voice Party"
           include(":app")
-          EOF
-          cat > gradle/libs.versions.toml << 'EOF'
-          [versions]
-          agp = "8.5.2"
-          kotlin = "1.9.23"
-          coreKtx = "1.13.1"
-          lifecycle = "2.8.4"
-          activityCompose = "1.9.2"
-          composeBom = "2024.06.00"
-          [libraries]
-          androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-          androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
-          androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
-          androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
-          androidx-ui = { group = "androidx.compose.ui", name = "ui" }
-          androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
-          androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-          androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
-          [plugins]
-          android-application = { id = "com.android.application", version.ref = "agp" }
-          kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
           EOF
       - name: Remove Upper Gifts Button
         run: |
