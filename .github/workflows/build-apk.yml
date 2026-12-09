@@ -17,9 +17,19 @@ jobs:
           echo "Gifts Button Hat Gaya!"
       - name: Build APK
         run: |
-          chmod +x gradlew
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          ./gradlew assembleDebug --no-configuration-cache --stacktrace
+          gradle assembleDebug --no-configuration-cache --stacktrace
       - name: Get SHA
         run: |
-          keytool -list -v -keystore
+          keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android > sha.txt
+          cat sha.txt
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-and-sha
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload SHA File
+        uses: actions/upload-artifact@v4
+        with:
+          name: sha-file
+          path: sha.txt
