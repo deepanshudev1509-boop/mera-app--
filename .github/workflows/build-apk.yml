@@ -13,44 +13,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.9'
-      - name: Fix and Build
+      - name: Build APK
         run: |
-          mkdir -p app gradle
-          if [ ! -f app/build.gradle.kts ]; then cp build.gradle.kts app/build.gradle.kts; fi
-          python3 << 'PYEOF'
-          import pathlib, re
-          p = pathlib.Path("app/build.gradle.kts")
-          t = p.read_text()
-          t = re.sub(r'compileSdk\s*\{.*?\}\s*\}', 'compileSdk = 36', t, flags=re.DOTALL)
-          t = re.sub(r'targetSdk\s*\{.*?\}', 'targetSdk = 36', t, flags=re.DOTALL)
-          t = t.replace("1.9.23", "2.0.21")
-          p.write_text(t)
-          print(t[:2000])
-          PYEOF
-          printf 'plugins {\n id("com.android.application") version "8.7.3" apply false\n id("org.jetbrains.kotlin.android") version "2.0.21" apply false\n id("com.google.gms.google-services") version "4.4.2" apply false\n}\n' > build.gradle.kts
-          printf 'pluginManagement {\n repositories { google()\n mavenCentral()\n gradlePluginPortal() }\n}\ndependencyResolutionManagement {\n repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n repositories { google()\n mavenCentral() }\n}\nrootProject.name = "Voice Party"\ninclude(":app")\n' > settings.gradle.kts
-          cat > gradle/libs.versions.toml << 'EOF'
-          [versions]
-          agp = "8.7.3"
-          kotlin = "2.0.21"
-          coreKtx = "1.13.1"
-          junit = "4.13.2"
-          junitVersion = "1.2.1"
-          espressoCore = "3.6.1"
-          lifecycle = "2.8.4"
-          activityCompose = "1.9.2"
-          composeBom = "2024.06.00"
-          ksp = "2.0.21-1.0.25"
-          secrets = "2.0.1"
-          googleServices = "4.4.2"
-          robolectric = "4.13"
-          firebaseBom = "33.5.1"
-          coil = "2.7.0"
-          navigation = "2.8.4"
-          credentials = "1.3.0"
-          [libraries]
-          junit = { group = "junit", name = "junit", version.ref = "junit" }
-          kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
-          androidx-test-junit = { group = "androidx.test", name = "junit", version.ref = "junitVersion" }
-          androidx-test-core = { group = "androidx.test", name = "core", version.ref = "junitVersion" }
-          androidx-test-runner = {
+          mkdir -p app
+          cp build.gradle.kts app/build.gradle.kts
+          sed -i 's/compileSdk.*/compileSdk = 36/' app/build.gradle.kts
+          gradle assembleDebug --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
