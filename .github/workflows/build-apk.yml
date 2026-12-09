@@ -26,12 +26,113 @@ jobs:
           import pathlib, re
           p = pathlib.Path("app/build.gradle.kts")
           t = p.read_text()
-          t = re.sub(r'compileSdk\s*\{.*?minorApiLevel.*?\}\s*\}', 'compileSdk = 36', t, flags=re.DOTALL)
-          t = re.sub(r'compileSdk\s*\{.*?version\s*=.*?release\(36\).*?\}', 'compileSdk = 36', t, flags=re.DOTALL)
-          t = re.sub(r'compileSdk\s*=\s*release\(36\)', 'compileSdk = 36', t)
-          t = re.sub(r'targetSdk\s*\{.*?version\s*=.*?release\(36\).*?\}', 'targetSdk = 36', t, flags=re.DOTALL)
-          t = re.sub(r'targetSdk\s*=\s*release\(36\)', 'targetSdk = 36', t)
-          t = re.sub(r'minSdk\s*=\s*release\(.*?\)', 'minSdk = 24', t)
+          t = re.sub(r'compileSdk\s*\{.*?\}\s*\}', 'compileSdk = 36', t, flags=re.DOTALL)
+          t = re.sub(r'targetSdk\s*\{.*?\}', 'targetSdk = 36', t, flags=re.DOTALL)
           t = t.replace("1.9.23", "2.0.21")
-          # AGP version bhi 8.7.3 kar do
-          t = re.sub(r'com\.android\.application.*?\n', 'alias(libs.plugins.android.application)\
+          p.write_text(t)
+          print(t)
+          PYEOF
+          cat > build.gradle.kts << 'EOF'
+          plugins {
+            id("com.android.application") version "8.7.3" apply false
+            id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+            id("com.google.gms.google-services") version "4.4.2" apply false
+          }
+          EOF
+          cat > settings.gradle.kts << 'EOF'
+          pluginManagement {
+            repositories {
+              google()
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          rootProject.name = "Voice Party"
+          include(":app")
+          EOF
+          cat > gradle/libs.versions.toml << 'EOF'
+          [versions]
+          agp = "8.7.3"
+          kotlin = "2.0.21"
+          coreKtx = "1.13.1"
+          junit = "4.13.2"
+          junitVersion = "1.2.1"
+          espressoCore = "3.6.1"
+          lifecycle = "2.8.4"
+          activityCompose = "1.9.2"
+          composeBom = "2024.06.00"
+          ksp = "2.0.21-1.0.25"
+          secrets = "2.0.1"
+          googleServices = "4.4.2"
+          robolectric = "4.13"
+          firebaseBom = "33.5.1"
+          coil = "2.7.0"
+          navigation = "2.8.4"
+          [libraries]
+          junit = { group = "junit", name = "junit", version.ref = "junit" }
+          kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+          androidx-test-junit = { group = "androidx.test", name = "junit", version.ref = "junitVersion" }
+          androidx-test-core = { group = "androidx.test", name = "core", version.ref = "junitVersion" }
+          androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "junitVersion" }
+          androidx-test-rules = { group = "androidx.test", name = "rules", version.ref = "junitVersion" }
+          androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit-ktx", version.ref = "junitVersion" }
+          androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+          robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+          androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+          androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+          androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+          androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+          androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+          androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+          androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+          androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+          androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+          androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+          androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+          firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+          firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
+          firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+          firebase-database = { group = "com.google.firebase", name = "firebase-database" }
+          firebase-storage = { group = "com.google.firebase", name = "firebase-storage" }
+          coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+          androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+          androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+          [plugins]
+          android-application = { id = "com.android.application", version.ref = "agp" }
+          kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+          kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+          google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+          secrets = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "secrets" }
+          google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+          EOF
+          if [ -d src ] && [ ! -d app/src ]; then
+            mv src app/src
+          fi
+      - name: Remove Upper Gifts Button
+        run: |
+          find . -name "*.kt" -exec sed -i '/Text("🎁 Gifts")/d; /Text("Gifts")/d' {} \;
+      - name: Build APK
+        run: |
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          gradle assembleDebug --no-configuration-cache --stacktrace
+      - name: Get SHA
+        run: |
+          keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android > sha.txt
+          cat sha.txt
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-and-sha
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Upload SHA File
+        uses: actions/upload-artifact@v4
+        with:
+          name: sha-file
+          path: sha.txt
