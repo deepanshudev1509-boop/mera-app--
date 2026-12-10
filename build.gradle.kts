@@ -69,8 +69,8 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.composeCompiler.get()
-
+    kotlinCompilerExtensionVersion = "1.5.14"
+}
     sourceSets {
         getByName("main") {
             manifest.srcFile("src/main/AndroidManifest.xml")
