@@ -1,0 +1,87 @@
+{
+  "project_info": {
+    "project_number": "199208744679",
+    "project_id": "gen-lang-client-0746122486",
+    "storage_bucket": "gen-lang-client-0746122486.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:199208744679:android:3e560175f3d66a90a9d442",
+        "android_client_info": {
+          "package_name": "com.aistudio.voiceparty.krmvqx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "199208744679-bc2ju0r4kjdt2tf0vglua9v65ai71cmp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "2b846cf1c360e05b7081fb4a69be68989fe91993"
+          }
+        },
+        {
+          "client_id": "199208744679-e47cv0ej1n190s7odchr6lp2cassvea1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "f991aa5a00b2bc62725791a88b78b60a20500370"
+          }
+        },
+        {
+          "client_id": "199208744679-homhr8m53hj0lcr3jpmc37fn34t3gtct.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "c9b102576a840b6b39709fe4b9aeb3055c1ee9ac"
+          }
+        },
+        {
+          "client_id": "199208744679-k0vl4mipmvtckepulg9cc94hbaniq71u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "259ca473980b72a956ef28482cd7a2442ab34eda"
+          }
+        },
+        {
+          "client_id": "199208744679-pcf24rqi4lcbltav07m6c78c6vr1qvcc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "d96bdcf53ccb35f1d99554b0df2f5a2aa4fc5f06"
+          }
+        },
+        {
+          "client_id": "199208744679-qu0kd0pco5ls43pq2c54sspgc6ici2it.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.voiceparty.krmvqx",
+            "certificate_hash": "00f2b704b83e2cef4691f94c844d2829cfe2805c"
+          }
+        },
+        {
+          "client_id": "199208744679-hj1gmc1b6c1n3rsr42i08e8rg3vjpis0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKkm3eZd-zEeJ5A7LNCa6QaA4fLscaPCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "199208744679-hj1gmc1b6c1n3rsr42i08e8rg3vjpis0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
