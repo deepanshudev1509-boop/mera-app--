@@ -1,4 +1,4 @@
-package com.example
+package com.aistudio.voiceparty.krmvqx
 
 import android.Manifest
 import android.content.pm.PackageManager
